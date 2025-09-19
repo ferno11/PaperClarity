@@ -1,3 +1,5 @@
+"use client";
+
 import { DocumentUpload } from "@/components/dashboard/document-upload";
 import { RecentDocuments } from "@/components/dashboard/recent-documents";
 
