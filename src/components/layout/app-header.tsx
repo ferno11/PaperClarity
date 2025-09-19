@@ -45,7 +45,7 @@ export default function AppHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6">
       <div className="flex items-center gap-4">
          <Link
           href="/dashboard"
@@ -56,7 +56,7 @@ export default function AppHeader() {
           <span className="sr-only">Paper Clarity</span>
         </Link>
       </div>
-      <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+      <nav className="hidden items-center gap-6 text-sm font-medium md:flex md:ml-6">
          {navItems.map((item) => (
           <Link
             key={item.href}
