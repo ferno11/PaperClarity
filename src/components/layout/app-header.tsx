@@ -45,6 +45,7 @@ export default function AppHeader() {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard" },
+    { href: "/dashboard/analysis", label: "Analysis" },
   ];
 
   const controlNavbar = () => {
