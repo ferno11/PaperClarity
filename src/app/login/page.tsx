@@ -58,7 +58,7 @@ export default function LoginPage() {
             <Logo className="h-12 w-12" />
             <h1 className="text-4xl font-bold">Paper Clarity</h1>
           </div>
-          <Card className="w-full max-w-md shadow-2xl bg-white/5 backdrop-blur-lg border-white/10">
+          <Card className="w-full max-w-md shadow-2xl">
             <CardHeader className="text-center">
               <CardTitle className="text-xl font-normal text-muted-foreground">
                 Sign in to get started
