@@ -4,21 +4,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen w-full bg-gradient-to-br from-background to-muted/40">
+    <div className="flex min-h-screen w-full bg-[linear-gradient(180deg,_#5E00FF_0%,_#000000_100%)]">
       <div className="hidden lg:flex lg:w-1/2 flex-col items-start justify-center p-12 text-foreground">
-        <div className="flex items-center gap-3 mb-4">
-          <Logo className="h-10 w-10 text-primary" />
-          <h1 className="text-4xl font-bold text-primary">Paper Clarity</h1>
+        <div className="flex items-center gap-4 mb-6">
+          <Logo className="h-14 w-14 text-primary" />
+          <h1 className="text-5xl font-bold text-primary">Paper Clarity</h1>
         </div>
-        <p className="text-2xl font-light">
+        <p className="text-3xl font-light mb-8">
           AI-powered clarity for your clauses.
         </p>
-        <p className="mt-8 max-w-md text-muted-foreground">
+        <p className="mt-8 max-w-xl text-lg text-muted-foreground leading-relaxed">
           Upload your legal documents and let our AI provide easy-to-understand summaries, risk assessments, and answers to your questions. Transform complex contracts into clear, actionable insights.
         </p>
       </div>
       <div className="flex w-full lg:w-1/2 flex-col items-center justify-center p-4 sm:p-6">
-        <Card className="w-full max-w-md shadow-2xl bg-card/80 backdrop-blur-sm">
+        <Card className="w-full max-w-md shadow-2xl bg-card/80 backdrop-blur-sm border-white/10">
           <CardHeader className="text-center">
             <CardTitle className="text-xl font-normal text-muted-foreground">
               Sign in to get started
