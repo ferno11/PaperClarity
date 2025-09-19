@@ -5,7 +5,6 @@ import {
   Home,
   LogOut,
   Menu,
-  Package2,
   Settings,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
@@ -27,10 +26,13 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/icons";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
 
 export default function AppHeader() {
   const { user } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
 
   const handleLogout = async () => {
@@ -38,44 +40,38 @@ export default function AppHeader() {
     router.push("/login");
   };
 
+  const navItems = [
+    { href: "/dashboard", label: "Dashboard" },
+  ];
+
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button size="icon" variant="outline" className="sm:hidden">
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle Menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="sm:max-w-xs">
-          <nav className="grid gap-6 text-lg font-medium">
-            <Link
-              href="/dashboard"
-              className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
-            >
-              <Logo className="h-5 w-5 transition-all group-hover:scale-110" />
-              <span className="sr-only">Paper Clarity</span>
-            </Link>
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-4 px-2.5 text-foreground"
-            >
-              <Home className="h-5 w-5" />
-              Dashboard
-            </Link>
-          </nav>
-        </SheetContent>
-      </Sheet>
-      <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
+      <div className="flex items-center gap-4">
          <Link
           href="/dashboard"
-          className="group hidden shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:flex md:h-8 md:w-8 md:text-base"
+          className="group flex items-center justify-center gap-2 text-lg font-semibold"
         >
-          <Logo className="h-4 w-4 transition-all group-hover:scale-110" />
+          <Logo className="h-6 w-6 text-primary transition-all group-hover:scale-110" />
+          <span className="hidden font-bold sm:inline-block">Paper Clarity</span>
           <span className="sr-only">Paper Clarity</span>
         </Link>
-        <h1 className="text-xl font-semibold hidden md:block">Paper Clarity</h1>
       </div>
+      <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+         {navItems.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "transition-colors hover:text-foreground",
+              pathname.startsWith(item.href)
+                ? "text-foreground"
+                : "text-muted-foreground"
+            )}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
       <div className="flex-1" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -110,6 +106,39 @@ export default function AppHeader() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button size="icon" variant="outline" className="md:hidden">
+            <Menu className="h-5 w-5" />
+            <span className="sr-only">Toggle Menu</span>
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left">
+           <nav className="grid gap-6 text-lg font-medium mt-8">
+            <Link
+              href="/dashboard"
+              className="group flex items-center gap-2 text-lg font-semibold"
+            >
+              <Logo className="h-6 w-6 transition-all group-hover:scale-110" />
+              <span>Paper Clarity</span>
+            </Link>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "transition-colors hover:text-foreground",
+                  pathname.startsWith(item.href)
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }
