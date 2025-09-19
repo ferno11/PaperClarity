@@ -66,9 +66,17 @@ export default function AppHeader() {
           </nav>
         </SheetContent>
       </Sheet>
-      <div className="flex-1">
-        <h1 className="text-xl font-semibold">Dashboard</h1>
+      <div className="flex items-center gap-2">
+         <Link
+          href="/dashboard"
+          className="group hidden shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:flex md:h-8 md:w-8 md:text-base"
+        >
+          <Logo className="h-4 w-4 transition-all group-hover:scale-110" />
+          <span className="sr-only">Paper Clarity</span>
+        </Link>
+        <h1 className="text-xl font-semibold hidden md:block">Paper Clarity</h1>
       </div>
+      <div className="flex-1" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
