@@ -33,18 +33,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    if (!loading) {
-      const isProtectedRoute = PROTECTED_ROUTES.some(route => pathname.startsWith(route));
-      const isPublicRoute = PUBLIC_ROUTES.some(route => pathname.startsWith(route));
-
-      if (!user && isProtectedRoute) {
-        router.push("/login");
-      }
-      
-      if (user && isPublicRoute) {
-        router.push("/dashboard");
-      }
-    }
+    // if (!loading) {
+    //   const isProtectedRoute = PROTECTED_ROUTES.some(route => pathname.startsWith(route));
+    //   const isPublicRoute = PUBLIC_ROUTES.some(route => pathname.startsWith(route));
+    //   if (!user && isProtectedRoute) {
+    //     router.push("/login");
+    //   }
+    //   if (user && isPublicRoute) {
+    //     router.push("/dashboard");
+    //   }
+    // }
   }, [user, loading, pathname, router]);
 
   return (
