@@ -7,8 +7,8 @@ import { Toaster } from "@/components/ui/toaster";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "LegalEase",
-  description: "Simplify your legal documents with AI.",
+  title: "Paper Clarity",
+  description: "AI-powered clarity for your clauses.",
 };
 
 export default function RootLayout({
