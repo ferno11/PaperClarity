@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 
 type DocumentUploadProps = {
-  onProcessDocument: (file?: File) => void;
+  onProcessDocument: () => void;
 };
 
 export function DocumentUpload({ onProcessDocument }: DocumentUploadProps) {
@@ -27,13 +27,13 @@ export function DocumentUpload({ onProcessDocument }: DocumentUploadProps) {
                 Drag and drop a file here, or click to select a file.
             </p>
             <div className="flex flex-col items-center gap-4">
-                <Button onClick={() => onProcessDocument()} size="lg" disabled>
+                <Button onClick={() => {}} size="lg" disabled>
                 Upload Document (Coming Soon)
                 </Button>
                 <Button
                 variant="link"
                 className="text-primary"
-                onClick={() => onProcessDocument()}
+                onClick={onProcessDocument}
                 >
                 Or use a sample document
                 </Button>
