@@ -13,6 +13,7 @@ import { signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +35,8 @@ export default function AppHeader() {
   const router = useRouter();
   const pathname = usePathname();
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
+  const [isHidden, setIsHidden] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -44,19 +47,43 @@ export default function AppHeader() {
     { href: "/dashboard", label: "Dashboard" },
   ];
 
+  const controlNavbar = () => {
+    if (typeof window !== 'undefined') { 
+      if (window.scrollY > lastScrollY && window.scrollY > 80) { // if scroll down hide the navbar
+        setIsHidden(true); 
+      } else { // if scroll up show the navbar
+        setIsHidden(false);  
+      }
+      setLastScrollY(window.scrollY); 
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('scroll', controlNavbar);
+
+      return () => {
+        window.removeEventListener('scroll', controlNavbar);
+      };
+    }
+  }, [lastScrollY]);
+
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6">
+    <header className={cn(
+      "sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/85 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6 transition-transform duration-300",
+      isHidden && "-translate-y-full"
+    )}>
       <div className="flex items-center gap-4">
          <Link
           href="/dashboard"
-          className="group flex items-center justify-center gap-2 text-lg font-semibold"
+          className="group flex items-center justify-center gap-2"
         >
-          <Logo className="h-6 w-6 text-primary transition-all group-hover:scale-110" />
-          <span className="hidden font-bold sm:inline-block">Paper Clarity</span>
+          <Logo className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
+          <span className="hidden font-bold text-xl sm:inline-block">Paper Clarity</span>
           <span className="sr-only">Paper Clarity</span>
         </Link>
       </div>
-      <nav className="hidden items-center gap-6 text-sm font-medium md:flex md:ml-6">
+      <nav className="hidden items-center gap-6 text-base font-medium md:flex md:ml-8">
          {navItems.map((item) => (
           <Link
             key={item.href}

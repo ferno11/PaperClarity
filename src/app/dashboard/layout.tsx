@@ -6,7 +6,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-screen w-full flex-col">
+    <div className="relative flex min-h-screen w-full flex-col bg-[linear-gradient(180deg,_#5E00FF_0%,_#000000_100%)]">
       {/* Background Curves */}
       <div className="absolute top-0 left-0 w-full h-full opacity-10 -z-10">
         <svg
@@ -38,8 +38,7 @@ export default function DashboardLayout({
           />
         </svg>
       </div>
-      <div className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,_#5E00FF_0%,_#000000_100%)]"></div>
-
+      
       <AppHeader />
       <main className="flex-1 p-4 sm:px-6 sm:py-4 md:gap-8">
         {children}
