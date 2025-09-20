@@ -53,6 +53,9 @@ export default function AnalysisPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [documentText] = useState(sampleLegalText);
   const [clauses] = useState<Clause[]>(sampleClauses);
+  const [analysisSummary] = useState(
+    "The analysis of your document is complete. This summary provides a high-level overview of the key findings. Below you will find a detailed breakdown of each clause and its associated risk level. The bar chart on the right visualizes the distribution of risks across all clauses."
+  );
 
   const handleSendMessage = async (input: string) => {
     const userMessage: ChatMessage = {
@@ -100,16 +103,19 @@ export default function AnalysisPage() {
   }
 
   return (
-    <div className="flex-1 items-start md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-6">
+    <div className="flex-1 items-start grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 md:p-6">
       {/* Left Column: Document Preview */}
-      <div className="hidden lg:col-span-1 xl:col-span-1 lg:block">
+      <div className="hidden lg:block lg:col-span-5 xl:col-span-4">
          <Card className="sticky top-20">
           <CardHeader>
             <CardTitle>Document Preview</CardTitle>
           </CardHeader>
           <CardContent>
             <ScrollArea className="h-[calc(100vh-12rem)]">
-              <pre className="text-sm text-muted-foreground whitespace-pre-wrap p-4 bg-muted/50 rounded-md">
+              {/* The A4 aspect ratio is best handled by controlling the width of this column.
+                  We are making it wider. For a true A4 feel, specific CSS would be needed,
+                  but this gives more space for readability. */}
+              <pre className="text-sm text-muted-foreground whitespace-pre-wrap p-4 bg-muted/50 rounded-md font-sans">
                 {documentText}
               </pre>
             </ScrollArea>
@@ -118,14 +124,35 @@ export default function AnalysisPage() {
       </div>
 
       {/* Middle Column: Analysis */}
-      <main className="lg:col-span-2 xl:col-span-2 space-y-6 pb-6">
-        <RiskOverview clauses={clauses} />
-        <ClausesList clauses={clauses} />
+      <main className="lg:col-span-4 xl:col-span-5 space-y-6 pb-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Analysis Summary</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">{analysisSummary}</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Risk Assessment</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="md:col-span-2">
+                     <ClausesList clauses={clauses} />
+                </div>
+                <div className="md:col-span-1">
+                     <RiskOverview clauses={clauses} />
+                </div>
+            </CardContent>
+        </Card>
+
         <Disclaimer />
       </main>
 
       {/* Right Column: Chat */}
-      <aside className="sticky top-20 hidden md:block lg:col-span-1 xl:col-span-2">
+      <aside className="sticky top-20 hidden md:block lg:col-span-3 xl:col-span-3">
         <ChatPanel messages={messages} onSendMessage={handleSendMessage} onReset={handleReset} />
       </aside>
     </div>
